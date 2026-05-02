@@ -1,0 +1,57 @@
+@import "tailwindcss";
+
+@theme {
+  --color-main: var(--color-main-value);
+  --color-muted: var(--color-muted-value);
+  --color-mid: var(--color-mid-value);
+  --color-error: var(--color-error-value);
+  --color-surface: var(--color-surface-value);
+  --color-amber: var(--color-amber-value);
+  --color-background: var(--color-background-value);
+
+  --font-mono: "Roboto Mono", monospace;
+  --font-sans: "Roboto Mono", monospace; /* Use Roboto Mono everywhere as per PRD */
+}
+
+@layer base {
+  :root {
+    /* Light Theme tokens */
+    --color-background-value: #fff8f0;
+    --color-surface-value: #f2e9dc;
+    --color-amber-value: #735c00;
+    --color-main-value: #1f1b11;
+    --color-muted-value: #d1c5ad;
+    --color-mid-value: #807560;
+    --color-error-value: #ba1a1a;
+  }
+
+  :root.dark {
+    /* Dark Theme tokens */
+    --color-background-value: #131313;
+    --color-surface-value: #1c1b1b;
+    --color-amber-value: #ffd341;
+    --color-main-value: #e5e2e1;
+    --color-muted-value: #4d4633;
+    --color-mid-value: #9a9079;
+    --color-error-value: #93000a;
+  }
+
+  body {
+    @apply bg-background text-main font-mono antialiased overflow-hidden selection:bg-amber selection:text-background;
+  }
+}
+
+@layer utilities {
+  .word-default {
+    @apply text-muted transition-colors;
+  }
+  .word-active {
+    @apply text-main bg-surface rounded px-2 -mx-2 transition-colors;
+  }
+  .word-correct {
+    @apply text-main opacity-50 transition-colors;
+  }
+  .word-error {
+    @apply text-error transition-colors;
+  }
+}
