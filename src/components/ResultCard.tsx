@@ -32,7 +32,20 @@ export const ResultCard: React.FC<ResultCardProps> = ({
   useEffect(() => {
     // Trigger fade in animation
     const t = setTimeout(() => setMounted(true), 10);
-    return () => clearTimeout(t);
+    
+    // Handle Tab to focus Retry
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Tab') {
+        e.preventDefault();
+        document.getElementById('retry-button')?.focus();
+      }
+    };
+    window.addEventListener('keydown', handleKeyDown);
+
+    return () => {
+      clearTimeout(t);
+      window.removeEventListener('keydown', handleKeyDown);
+    };
   }, []);
 
   if (!results) return null;
@@ -84,8 +97,9 @@ export const ResultCard: React.FC<ResultCardProps> = ({
 
       <div className="flex flex-wrap justify-center gap-6 sm:gap-8 mt-4 text-[14px] text-muted">
         <button 
+          id="retry-button"
           onClick={onRetry}
-          className="hover:text-amber transition-colors flex items-center gap-2"
+          className="hover:text-amber focus:text-amber focus:outline-none transition-colors flex items-center gap-2"
         >
           <span>↺</span> RETRY
         </button>

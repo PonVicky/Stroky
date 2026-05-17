@@ -8,7 +8,7 @@ import type { TestMode, TimeOption, WordsOption } from './hooks/useTypingEngine'
 
 function App() {
   const [mode, setMode] = useState<TestMode>('time');
-  const [timeOption, setTimeOption] = useState<TimeOption>(60);
+  const [timeOption, setTimeOption] = useState<TimeOption>(15);
   const [wordsOption, setWordsOption] = useState<WordsOption>(25);
   const [punctuation, setPunctuation] = useState(false);
 
@@ -34,15 +34,17 @@ function App() {
     punctuation
   });
 
+  const resetToDefault = () => {
+    setMode('time');
+    setTimeOption(15);
+    setWordsOption(25);
+    setPunctuation(false);
+    initTest();
+  };
+
   // Handle global shortcuts
   useEffect(() => {
     const handleGlobalKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Tab') {
-        e.preventDefault(); // Prevent tab focus
-      }
-      if (e.key === 'Enter' && e.shiftKey) {
-         // Optionally Shift+Enter
-      }
       if (e.key === 'Escape') {
         initTest(); // New Test
       }
@@ -76,6 +78,7 @@ function App() {
           punctuation={punctuation}
           setPunctuation={setPunctuation}
           phase={phase}
+          onLogoClick={resetToDefault}
         />
 
         <main className="flex-1 flex flex-col justify-center w-full">
@@ -98,6 +101,7 @@ function App() {
                 phase={phase}
                 currentInputValue={currentInputValue}
                 hasInputError={hasInputError}
+                onRestart={initTest}
                 handleInputChange={handleInputChange}
                 handleKeyDown={handleKeyDown}
               />

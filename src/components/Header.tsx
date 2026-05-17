@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from 'react';
+import { Sun, Moon } from 'lucide-react';
 import { ModeSelector } from './ModeSelector';
 import type { TestMode, TimeOption, WordsOption } from '../hooks/useTypingEngine';
 
@@ -12,6 +13,7 @@ interface HeaderProps {
   punctuation: boolean;
   setPunctuation: (val: boolean) => void;
   phase: 'idle' | 'running' | 'finished';
+  onLogoClick: () => void;
 }
 
 export const Header: React.FC<HeaderProps> = ({
@@ -23,7 +25,8 @@ export const Header: React.FC<HeaderProps> = ({
   setWordsOption,
   punctuation,
   setPunctuation,
-  phase
+  phase,
+  onLogoClick
 }) => {
   const [isDark, setIsDark] = useState(true);
 
@@ -51,16 +54,25 @@ export const Header: React.FC<HeaderProps> = ({
   return (
     <header className={`w-full flex flex-wrap md:flex-nowrap items-center justify-between gap-y-6 py-6 md:py-8 transition-opacity duration-500 ${opacity}`}>
       <div className="flex items-center gap-2 order-1">
-        <div className="text-amber font-bold text-[18px]  tracking-tighter">Stroky</div>
+        <button onClick={onLogoClick} className="text-amber font-bold text-[18px] tracking-tighter hover:cursor-pointer transition-opacity hover:opacity-80 outline-none">Stroky</button>
       </div>
 
       <div className="flex items-center gap-4 text-muted order-2 md:order-3">
         <button 
           onClick={toggleTheme}
-          className="hover:text-main hover:cursor-pointer transition-colors text-[18px]"
+          className="relative flex items-center justify-center w-8 h-8 hover:text-main hover:cursor-pointer transition-colors outline-none"
           title="Toggle Theme"
         >
-          ⚙
+          <Sun 
+            className={`absolute w-5 h-5 transition-all duration-500 ease-in-out ${
+              isDark ? 'scale-100 rotate-0 opacity-100' : 'scale-0 -rotate-90 opacity-0'
+            }`} 
+          />
+          <Moon 
+            className={`absolute w-5 h-5 transition-all duration-500 ease-in-out ${
+              !isDark ? 'scale-100 rotate-0 opacity-100' : 'scale-0 rotate-90 opacity-0'
+            }`} 
+          />
         </button>
       </div>
 

@@ -7,6 +7,7 @@ interface WordDisplayProps {
   phase: 'idle' | 'running' | 'finished';
   currentInputValue: string;
   hasInputError: boolean;
+  onRestart: () => void;
   handleInputChange: (e: React.ChangeEvent<HTMLInputElement>) => void;
   handleKeyDown: (e: React.KeyboardEvent<HTMLInputElement>) => void;
 }
@@ -18,6 +19,7 @@ export const WordDisplay: React.FC<WordDisplayProps> = ({
   phase,
   currentInputValue,
   hasInputError,
+  onRestart,
   handleInputChange,
   handleKeyDown
 }) => {
@@ -59,26 +61,44 @@ export const WordDisplay: React.FC<WordDisplayProps> = ({
         </div>
       </div>
 
-      {/* Visible Input Box */}
-      <input
-        ref={inputRef}
-        type="text"
-        value={currentInputValue}
-        onChange={handleInputChange}
-        onKeyDown={handleKeyDown}
-        className={`w-full max-w-[400px] text-xl sm:text-[24px] rounded-lg px-6 py-3 outline-none border-2 transition-colors placeholder-muted text-center ${
-          hasInputError 
-            ? 'bg-error/20 border-error/50 text-error focus:border-error' 
-            : 'bg-surface border-surface text-main focus:border-amber/50'
-        }`}
-        placeholder="Type here..."
-        autoComplete="off"
-        autoCapitalize="off"
-        autoCorrect="off"
-        data-gramm="false"
-        spellCheck="false"
-        autoFocus
-      />
+      {/* Input and Redo Button Container */}
+      <div className="w-full flex items-center justify-center gap-4">
+        {/* Visible Input Box */}
+        <input
+          ref={inputRef}
+          type="text"
+          value={currentInputValue}
+          onChange={handleInputChange}
+          onKeyDown={handleKeyDown}
+          className={`w-full max-w-[400px] text-xl sm:text-[24px] rounded-lg px-6 py-3 outline-none border-2 transition-colors placeholder-muted text-center ${
+            hasInputError 
+              ? 'bg-error/20 border-error/50 text-error focus:border-error' 
+              : 'bg-surface border-surface text-main focus:border-amber/50'
+          }`}
+          placeholder="Type here..."
+          autoComplete="off"
+          autoCapitalize="off"
+          autoCorrect="off"
+          data-gramm="false"
+          spellCheck="false"
+          autoFocus
+        />
+
+        {/* Redo Button */}
+        <button
+          onClick={(e) => {
+            e.stopPropagation(); // Prevent input focus trigger from wrapper
+            onRestart();
+          }}
+          className="p-3 rounded-lg text-muted hover:text-main hover:bg-surface focus:outline-none focus:text-main focus:bg-surface transition-colors outline-none cursor-pointer"
+          title="Restart Test (Tab + Enter)"
+        >
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+            <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/>
+            <path d="M3 3v5h5"/>
+          </svg>
+        </button>
+      </div>
     </div>
   );
 };
